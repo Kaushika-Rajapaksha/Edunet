@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Dark Mode Theme
+   Activated by adding the "dark-mode" class to <html> (see ThemeContext.js).
+   Most of the app already reads colors from CSS variables, so redefining
+   those variables here re-themes the whole app automatically. The rules
+   below that follow just handle the handful of surfaces that use
+   translucent/hardcoded white for a frosted-glass look.
+   ========================================================================== */
+
+html.dark-mode {
+  --bg-primary: #0e1512;
+  --bg-secondary: #131c18;
+  --bg-tertiary: #1a2521;
+  --bg-card: #161f1b;
+  --bg-hover: rgba(16, 185, 129, 0.1);
+
+  --text-primary: #eef4f1;
+  --text-secondary: #a8b8b2;
+  --text-muted: #74857f;
+  --text-accent: #34d399;
+
+  --border-color: #23322c;
+  --border-light: #2b3d35;
+  --border-medium: #2b3d35;
+  --border-dark: #3a4d44;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -1px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+
+  --bg-accent: #16241f;
+  color-scheme: dark;
+}
+
+/* Smooth, unobtrusive theme-switch transition on the main surfaces */
+html.dark-mode,
+html.dark-mode body,
+.App,
+.card,
+.stat-card,
+.chart-card,
+.dashboard-section,
+.room-card,
+.action-card,
+.navbar,
+.notification,
+.study-room-chat,
+.auth-card {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.dark-mode body {
+  background-image:
+    radial-gradient(at 40% 20%, hsla(161, 73%, 45%, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(161, 71%, 40%, 0.06) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(160, 82%, 45%, 0.05) 0px, transparent 50%);
+}
+
+/* Navbar frosted glass */
+html.dark-mode .navbar {
+  background: rgba(14, 21, 18, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html.dark-mode .nav-search:focus-within {
+  background: var(--bg-card);
+}
+
+html.dark-mode .nav-menu {
+  background: rgba(14, 21, 18, 0.97) !important;
+}
+
+/* Auth card frosted glass */
+html.dark-mode .auth-card {
+  background: rgba(19, 28, 24, 0.88);
+}
+
+/* Modal / overlay surfaces that use a translucent white for backdrop blur */
+html.dark-mode .modal-overlay {
+  background: rgba(6, 10, 8, 0.75) !important;
+}
+
+/* Loading + generic overlay */
+html.dark-mode .loading-overlay {
+  background: rgba(6, 10, 8, 0.85);
+}
+
+/* Select dropdown option lists (native browser chrome respects color-scheme,
+   but keep our custom-styled ones consistent) */
+html.dark-mode select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Scrollbars */
+html.dark-mode ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb {
+  background: var(--accent-green);
+}
+
+/* Keep the whiteboard canvas paper-white and the print view untouched --
+   both are intentionally excluded from the overrides above. */
